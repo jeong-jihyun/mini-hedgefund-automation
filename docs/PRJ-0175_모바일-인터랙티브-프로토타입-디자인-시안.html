@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FCFAFB"><title>위험나눔 RISKSPLIT | 소규모 헤지펀드 자동화 — 모바일 프로토타입 (PRJ-0175)</title>
+<style>
+:root{--primary:#5B2A4E;--dark:#22101D;--soft:#F4ECF1;--accent:#93C5FD;--accent-ink:#22101D;--calcsub:#D8C9D4;--grid:rgba(255,255,255,.07);
+--bg:#FCFAFB;--surface:#fff;--ink:#1B2620;--muted:#5B6B62;--line:#DCE4DE;--high:#B23227;--high-bg:#FBE4E1;--mid:#935600;--mid-bg:#FFF1D6;--low:#2A64A8;--low-bg:#E3EEFA;
+--mono:"JetBrains Mono","D2Coding",Consolas,monospace}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;min-width:0}
+html,body{margin:0;background:#E3E8E5;color:var(--ink);font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+.app{width:min(100%,480px);min-height:100dvh;margin:0 auto;background:var(--bg);position:relative;padding-bottom:96px;box-shadow:0 0 40px rgba(20,40,30,.10);overflow-x:hidden}
+.screen{display:none;animation:in .22s ease}.screen.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.screen{animation:none}}
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);display:flex;align-items:center;gap:10px;padding:16px 20px 12px}
+.top h1{font-size:19px;margin:0;flex:1;letter-spacing:-.4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px;letter-spacing:-.6px;color:var(--dark);flex:1}
+.logo i{width:28px;height:28px;border-radius:8px;background:var(--primary);display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:5px}
+.logo i b{background:#fff;border-radius:2px}.logo i b:nth-child(4){background:var(--accent)}
+.icon-btn{width:40px;height:40px;flex:none;border-radius:12px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;position:relative}
+.icon-btn .dot{position:absolute;top:8px;right:9px;width:8px;height:8px;border-radius:50%;background:var(--high);border:2px solid #fff}
+svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+main{padding:4px 20px 24px}h2{font-size:18px;margin:24px 0 12px;letter-spacing:-.3px}
+.muted{color:var(--muted)}.small{font-size:13px}
+.hero{background:var(--dark);color:#fff;border-radius:22px;padding:22px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px;pointer-events:none}
+.hero p{margin:0;color:var(--calcsub);font-size:14px;position:relative;z-index:1}
+.hero .big{position:relative;z-index:1;display:inline-flex;align-items:baseline;gap:6px;background:var(--accent);color:var(--accent-ink);border-radius:12px;padding:6px 12px;margin:10px 0 12px;font-size:30px;font-weight:800;letter-spacing:-1px}
+.hero .big small{font-size:15px;font-weight:700}
+.hero .cta{position:relative;z-index:1;border:0;background:#fff;color:var(--dark);font-weight:800;border-radius:12px;padding:12px 16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 6px 20px rgba(20,40,30,.08);margin-bottom:12px}
+.card h3{margin:8px 0 4px;font-size:17px;letter-spacing:-.3px}
+.row{display:flex;align-items:center;gap:10px}.between{justify-content:space-between}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.quick button{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 8px;font-weight:700;font-size:14px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.quick button span{width:40px;height:40px;border-radius:12px;background:var(--soft);color:var(--primary);display:grid;place-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:4px}.scroll{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.chip{min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:14px;font-weight:600;white-space:nowrap}
+.chip.on{background:var(--soft);border-color:var(--primary);color:var(--dark)}
+.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:10px 0 6px}
+.steps i{height:6px;border-radius:3px;background:var(--line)}.steps i.done{background:var(--primary)}.steps i.now{background:var(--accent)}
+.dday{font-size:12px;font-weight:800;color:var(--dark);background:#fff;border:1px solid var(--line);border-radius:8px;padding:3px 7px}
+.sev{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:26px;padding:0 8px;border-radius:8px;font-size:12px;font-weight:800;white-space:nowrap}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;border:0;border-radius:14px;background:var(--primary);color:#fff;font-weight:800;font-size:16px;margin-top:10px}
+.btn:active{background:var(--dark)}.btn.sec{background:#fff;color:var(--ink);border:1px solid var(--line)}.btn.ghost{background:transparent;color:var(--dark);min-height:44px}
+.fixed{position:sticky;bottom:86px;padding:8px 0 0;background:linear-gradient(transparent,var(--bg) 30%)}
+.progress{display:flex;gap:6px;padding:0 20px 4px}.progress i{flex:1;height:4px;border-radius:2px;background:var(--line)}.progress i.on{background:var(--primary)}
+label.f{display:block;font-size:14px;font-weight:700;margin:16px 0 6px}
+.input,textarea,select{width:100%;min-height:52px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:12px 14px;font-size:16px;outline:none}
+textarea{min-height:88px;resize:vertical;line-height:1.5}
+.input:focus,textarea:focus{border:2px solid var(--primary);padding:11px 13px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.calc{background:var(--dark);color:#fff;border-radius:18px;padding:18px;margin-top:18px}
+.calc .nums{display:flex;align-items:center;gap:10px;margin-top:8px;flex-wrap:wrap}.calc .n{font-size:24px;font-weight:800}.calc .arrow{color:var(--accent);font-size:22px}
+.calc .after{background:var(--accent);color:var(--accent-ink);border-radius:10px;padding:2px 10px}
+.drop{border:1.5px dashed #A8BBAE;border-radius:16px;padding:18px;text-align:center;background:#FAFCFA;margin-top:8px}
+.file{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;margin-top:8px;font-size:14px}
+.check{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:14px;line-height:1.5}.check input{width:22px;height:22px;accent-color:var(--primary);flex:none;margin-top:1px}
+.kv{display:grid;grid-template-columns:96px 1fr;gap:8px 12px;font-size:15px;margin:0}.kv dt{color:var(--muted)}.kv dd{margin:0;font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.list{margin:6px 0 0;padding-left:18px;line-height:1.7;font-size:14px}
+.price{font-size:28px;font-weight:800;letter-spacing:-1px}
+.info{background:var(--soft);border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.55;color:var(--dark);margin:8px 0}
+.timeline{position:relative;margin:8px 0 0;padding:0;list-style:none}.timeline li{position:relative;padding:0 0 18px 34px}
+.timeline li:before{content:"";position:absolute;left:10px;top:22px;bottom:0;width:2px;background:var(--line)}.timeline li:last-child:before{display:none}
+.timeline .pt{position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid var(--line);display:grid;place-items:center}
+.timeline .done .pt{background:var(--primary);border-color:var(--primary);color:#fff}.timeline .done .pt svg{width:13px;height:13px;stroke-width:3}
+.timeline .now .pt{border-color:var(--primary);box-shadow:0 0 0 4px var(--soft)}.timeline .now .pt:after{content:"";width:8px;height:8px;border-radius:50%;background:var(--primary)}
+.timeline b{font-size:15px}.timeline p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+.code{display:flex;border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}
+.code pre{margin:0;padding:12px 8px;background:#F1F4F1;color:#8A978F;font:13px/20px var(--mono);text-align:right;min-width:36px;user-select:none}
+.code textarea{border:0;border-radius:0;min-height:220px;font:13px/20px var(--mono);padding:12px;white-space:pre;overflow-x:auto}
+.verdict{display:flex;align-items:center;gap:12px;border-radius:18px;padding:16px;font-weight:800;font-size:18px}
+.counts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.counts div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}.counts b{display:block;font-size:24px}
+.finding{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}.finding:last-child{border-bottom:0}
+.finding .ln{font:12px var(--mono);color:var(--muted)}.finding b{font-size:15px}.finding p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+.tbl{padding:4px 12px}.tbl table{width:100%;border-collapse:collapse;font-size:14px}.tbl th{text-align:left;color:var(--muted);font-weight:600;font-size:12px;padding:10px 4px;border-bottom:1px solid var(--line)}
+.tbl td{padding:10px 4px;border-bottom:1px solid var(--line)}.tbl tr:last-child td{border-bottom:0}.tbl td:last-child,.tbl th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.tabbar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,480px);height:calc(72px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);z-index:10}
+.tabbar button{border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px;font-weight:600;color:#7C8A82}
+.tabbar button.on{color:var(--primary)}.tabbar button.on svg{stroke-width:2.3}
+.tabbar .plus span{width:44px;height:44px;margin-top:-18px;border-radius:15px;background:var(--primary);color:#fff;display:grid;place-items:center;box-shadow:0 8px 18px rgba(0,0,0,.18)}
+.tabbar .plus.on span{background:var(--dark)}
+.toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%) translateY(20px);opacity:0;background:var(--ink);color:#fff;padding:12px 16px;border-radius:12px;font-size:14px;font-weight:600;transition:.25s;z-index:20;max-width:90%}
+.toast.show{opacity:1;transform:translateX(-50%)}
+</style></head><body>
+<div class="app"><section class="screen on" id="home" data-tab="home"><div class="top"><div class="logo"><i><b></b><b></b><b></b><b></b></i>위험나눔</div><button class="icon-btn" aria-label="알림" onclick="toast('새 알림이 없어요 (시안)')"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span class="dot"></span></button></div><main><div class="counts"><div><b style="color:var(--low)">9,580만</b><span class="small">평가액</span></div><div><b style="color:var(--mid)">7.0%</b><span class="small">전체 낙폭</span></div><div><b style="color:var(--low)">1건</b><span class="small">승인 대기</span></div></div><div class="card" onclick="go('dd')" role="button"><div class="row between"><span class="sev" style="color:var(--high);background:var(--high-bg)">전략 정지</span><span class="dday">오늘</span></div><h3>추세 전략이 멈췄어요</h3><p class="muted small" style="margin:6px 0 0">낙폭 8.4%로 한도 8% 넘음</p></div><div class="info">모의투자 모드예요 · 실거래 꺼짐</div></main></section><section class="screen" id="strat" data-tab="strat"><div class="top"><h1>전략</h1><span class="muted small">3개</span></div><main><div class="card"><div class="finding"><span class="sev" style="color:var(--high);background:var(--high-bg)">정지</span><div><span class="ln">66%</span><br><b>추세 추종 40%</b><p>연 변동성 18% · 낙폭 8.4%</p></div></div><div class="finding"><span class="sev" style="color:var(--dark);background:var(--soft)">정상</span><div><span class="ln">10%</span><br><b>페어 평균회귀 30%</b><p>연 변동성 8%</p></div></div><div class="finding"><span class="sev" style="color:var(--dark);background:var(--soft)">정상</span><div><span class="ln">24%</span><br><b>저변동 배당 30%</b><p>연 변동성 12%</p></div></div></div><div class="info">오른쪽 숫자는 위험 기여도예요</div></main></section><section class="screen" id="valid" data-tab="strat"><div class="top"><button class="icon-btn" aria-label="뒤로" onclick="back()"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><h1>검증</h1><span class="muted small">추세</span></div><main><div class="calc"><div class="small" style="color:var(--calcsub)">샤프 비율(가상치)</div><div class="nums"><span class="n">1.4</span><span class="arrow">→</span><span class="n after">0.7</span></div><div class="small" style="color:var(--calcsub);margin-top:8px">표본 안 2015~2022 → 표본 밖 2023~2025</div></div><div class="card"><dl class="kv"><dt>회전율</dt><dd>연 300%</dd><dt>비용 가정</dt><dd>0.25%</dd><dt>비용 부담</dt><dd>연 0.75%</dd></dl></div></main></section><section class="screen" id="paper" data-tab="strat"><div class="top"><button class="icon-btn" aria-label="뒤로" onclick="back()"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><h1>모의투자</h1><span class="muted small">13주</span></div><main><div class="card"><dl class="kv"><dt>시작</dt><dd>12-14(월)</dd><dt>끝</dt><dd>03-12(금)</dd><dt>실거래</dt><dd>꺼짐</dd></dl></div><div class="info">통과해도 실거래는 직접 켜야 해요</div></main></section><section class="screen" id="alloc" data-tab="risk"><div class="top"><h1>위험</h1><span class="muted small">연 9.64%</span></div><main><div class="card tbl"><table><thead><tr><th>전략</th><th>자금</th><th>위험</th></tr></thead><tbody><tr><td>추세</td><td>40%</td><td>66%</td></tr><tr><td>페어</td><td>30%</td><td>10%</td></tr><tr><td>배당</td><td>30%</td><td>24%</td></tr></tbody></table></div><div class="verdict" style="background:var(--mid-bg);color:var(--mid)"><svg viewBox="0 0 24 24" style="width:28px;height:28px"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17v.5"/></svg>추세 쪽에 위험이 몰려요</div></main></section><section class="screen" id="rebal" data-tab="risk"><div class="top"><button class="icon-btn" aria-label="뒤로" onclick="back()"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><h1>대안</h1><span class="muted small">역가중</span></div><main><div class="calc"><div class="small" style="color:var(--calcsub)">연 변동성</div><div class="nums"><span class="n">9.64%</span><span class="arrow">→</span><span class="n after">7.77%</span></div><div class="small" style="color:var(--calcsub);margin-top:8px">변동성 역가중 21% · 47% · 32%</div></div><div class="card"><dl class="kv"><dt>적용</dt><dd>01-04(월)</dd><dt>방식</dt><dd>주문 초안</dd></dl></div></main></section><section class="screen" id="dd" data-tab="risk"><div class="top"><button class="icon-btn" aria-label="뒤로" onclick="back()"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><h1>낙폭</h1><span class="muted small">추세</span></div><main><div class="calc"><div class="small" style="color:var(--calcsub)">추세 전략 평가액</div><div class="nums"><span class="n">4,300만</span><span class="arrow">→</span><span class="n after">3,940만</span></div><div class="small" style="color:var(--calcsub);margin-top:8px">낙폭 8.4% · 한도 8% 넘어 정지</div></div><label class="check"><input type="checkbox"><span>원인을 보고 직접 다시 켤게요</span></label></main></section><section class="screen" id="var" data-tab="risk"><div class="top"><button class="icon-btn" aria-label="뒤로" onclick="back()"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><h1>VaR</h1><span class="muted small">95%</span></div><main><div class="card"><dl class="kv"><dt>신뢰수준</dt><dd>95%</dd><dt>하루 VaR</dt><dd>약 100만 원</dd><dt>전체 낙폭</dt><dd>7.0%</dd><dt>전체 한도</dt><dd>15%</dd></dl></div><div class="info">추정치예요. 더 크게 잃을 수 있어요</div></main></section><section class="screen" id="orders" data-tab="orders"><div class="top"><h1>주문</h1><span class="muted small">1건</span></div><main><div class="card"><dl class="kv"><dt>종목</dt><dd>지수 ETF A</dd><dt>방향</dt><dd>매수</dd><dt>수량</dt><dd>100주</dd><dt>지정가</dt><dd>35,000원</dd></dl></div><div class="calc"><div class="small" style="color:var(--calcsub)">주문 금액</div><div class="nums"><span class="n">350만</span><span class="arrow">→</span><span class="n after">승인 대기</span></div><div class="small" style="color:var(--calcsub);margin-top:8px">예상 슬리피지 0.05% · 1,750원</div></div><button class="btn sec" onclick="go('log')" role="button">모의 주문 승인</button></main></section><section class="screen" id="log" data-tab="orders"><div class="top"><button class="icon-btn" aria-label="뒤로" onclick="back()"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><h1>기록</h1><span class="muted small">12월</span></div><main><div class="card tbl"><table><thead><tr><th>날짜</th><th>종목</th><th>결과</th></tr></thead><tbody><tr><td>12-11(금)</td><td>ETF B</td><td>모의 체결</td></tr><tr><td>12-10(목)</td><td>ETF A</td><td>거절</td></tr><tr><td>12-09(수)</td><td>ETF C</td><td>모의 체결</td></tr></tbody></table></div><div class="info">모든 주문은 승인 기록이 남아요</div></main></section><section class="screen" id="ops" data-tab="my" data-notab="1"><div class="top"><h1>운영 · 12월</h1></div><main><div class="counts"><div><b style="color:var(--low)">3</b><span class="small">전략</span></div><div><b style="color:var(--high)">1</b><span class="small">정지</span></div><div><b style="color:var(--dark)">82%</b><span class="small">승인</span></div></div><div class="card tbl"><table><thead><tr><th>항목</th><th>건수</th><th>비율</th></tr></thead><tbody><tr><td>주문 초안</td><td>44</td><td>100%</td></tr><tr><td>승인</td><td>36</td><td>82%</td></tr></tbody></table></div></main></section><section class="screen" id="my" data-tab="my"><div class="top"><h1>마이</h1></div><main><div class="card"><dl class="kv"><dt>모드</dt><dd>모의투자</dd><dt>실거래</dt><dd>꺼짐</dd><dt>공유</dt><dd>가족 1명</dd></dl></div><div class="info">타인 자금 운용 기능은 없어요</div></main></section></div>
+<nav class="tabbar" aria-label="하단 메뉴"><button data-go="home" data-t="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>홈</button><button data-go="strat" data-t="strat"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg>전략</button><button data-go="risk" data-t="risk" class="plus"><span><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></span>위험</button><button data-go="orders" data-t="orders"><svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-3-7z"/></svg>주문</button><button data-go="my" data-t="my"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>마이</button></nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const hist=[];let cur="home";
+function go(id,push=true){if(id===cur||!document.getElementById(id))return;if(push)hist.push(cur);
+document.getElementById(cur).classList.remove("on");const el=document.getElementById(id);el.classList.add("on");cur=id;
+document.querySelectorAll(".tabbar button").forEach(b=>b.classList.toggle("on",b.dataset.t===el.dataset.tab));document.querySelector(".tabbar").style.display=el.dataset.notab?"none":"";window.scrollTo(0,0)}
+function back(){go(hist.pop()||"home",false)}
+function toast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2400)}
+document.querySelectorAll(".tabbar button").forEach(b=>b.onclick=()=>{hist.length=0;go(b.dataset.go)});
+document.querySelectorAll(".chips").forEach(g=>g.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{if(g.dataset.single==="1")g.querySelectorAll(".chip").forEach(x=>x.classList.remove("on"));c.classList.toggle("on")}));
+{const first=document.getElementById(cur);document.querySelectorAll(".tabbar button").forEach(b=>b.classList.toggle("on",b.dataset.t===first.dataset.tab));if(first.dataset.notab)document.querySelector(".tabbar").style.display="none";
+const h=location.hash.slice(1);if(h&&document.getElementById(h))go(h)}
+</script>
+</body></html>
